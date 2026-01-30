@@ -1,14 +1,16 @@
 -- ===============================
--- SEEDING MY CINEMA
+-- SEEDING MY CINEMA (robuste)
 -- ===============================
 
--- Désactivation temporaire des clés étrangères
+START TRANSACTION;
+
 SET FOREIGN_KEY_CHECKS = 0;
 
--- Nettoyage des tables
 TRUNCATE TABLE screenings;
-TRUNCATE TABLE movies;
 TRUNCATE TABLE rooms;
+TRUNCATE TABLE movies;
+
+SET FOREIGN_KEY_CHECKS = 1;
 
 -- ===============================
 -- INSERTION DES FILMS
@@ -22,19 +24,36 @@ INSERT INTO movies (title, description, duration, release_year, genre, director)
 -- ===============================
 -- INSERTION DES SALLES
 -- ===============================
-INSERT INTO rooms (name, capacity, type, active, created_at, updated_at) VALUES
-('Salle 1', 120, 'Standard', 1, NOW(), NOW()),
-('Salle 2', 80, '3D', 1, NOW(), NOW()),
-('Salle 3', 200, 'IMAX', 1, NOW(), NOW());
+INSERT INTO rooms (name, capacity, type, active) VALUES
+('Salle 1', 120, 'Standard', 1),
+('Salle 2', 80, '3D', 1),
+('Salle 3', 200, 'IMAX', 1);
 
 -- ===============================
--- INSERTION DES SÉANCES
+-- INSERTION DES SÉANCES (sans IDs en dur)
 -- ===============================
-INSERT INTO screenings (movie_id, room_id, start_time, created_at) VALUES
-(1, 1, '2026-02-01 14:00:00', NOW()),
-(1, 2, '2026-02-01 18:00:00', NOW()),
-(2, 3, '2026-02-02 16:30:00', NOW()),
-(3, 1, '2026-02-03 20:00:00', NOW());
+INSERT INTO screenings (movie_id, room_id, start_time)
+SELECT m.id, r.id, '2026-02-01 14:00:00'
+FROM movies m
+JOIN rooms r
+WHERE m.title = 'Inception' AND r.name = 'Salle 1';
 
--- Réactivation des clés étrangères
-SET FOREIGN_KEY_CHECKS = 1;
+INSERT INTO screenings (movie_id, room_id, start_time)
+SELECT m.id, r.id, '2026-02-01 18:00:00'
+FROM movies m
+JOIN rooms r
+WHERE m.title = 'Inception' AND r.name = 'Salle 2';
+
+INSERT INTO screenings (movie_id, room_id, start_time)
+SELECT m.id, r.id, '2026-02-02 16:30:00'
+FROM movies m
+JOIN rooms r
+WHERE m.title = 'Interstellar' AND r.name = 'Salle 3';
+
+INSERT INTO screenings (movie_id, room_id, start_time)
+SELECT m.id, r.id, '2026-02-03 20:00:00'
+FROM movies m
+JOIN rooms r
+WHERE m.title = 'Parasite' AND r.name = 'Salle 1';
+
+COMMIT;

@@ -1,12 +1,34 @@
 <?php
-  $request = $_GET [ ' action '] ?? ''; // Récupération du paramètre d ' URL action indiquant laroute API
-switch ($request ) {
-    case ' list_movies ':
-        $controller = new MovieController () ;
-        $controller -> list () ; // Appel de la méthode list du MovieController
-        break ;
-    default :
-        echo json_encode ([ " error " => " Action not found " ]) ;
-        break ;
+header('Content-Type: application/json; charset=utf-8');
+
+require_once __DIR__ . '/controllers/MovieController.php';
+require_once __DIR__ . '/config/database.php';
+
+$controller = new MovieController($pdo);
+$method = $_SERVER['REQUEST_METHOD'];
+$request = $_GET['action'] ?? '';
+
+switch ($request) {
+    case 'list_movies':
+        if ($method !== 'GET') {
+            http_response_code(405);
+            echo json_encode(["error" => "Invalid HTTP method"]);
+            exit;
+        }
+        $controller->list();
+        exit;
+
+    case 'create_movie':
+        if ($method !== 'POST') {
+            http_response_code(405);
+            echo json_encode(["error" => "Invalid HTTP method"]);
+            exit;
+        }
+        $controller->create();
+        exit;
+
+    default:
+        http_response_code(404);
+        echo json_encode(["error" => "Action not found"]);
+        exit;
 }
-?>

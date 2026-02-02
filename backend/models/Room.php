@@ -1,5 +1,5 @@
 <?php
-class Rooms {
+class Room {
     public $id ;
     public $name ;
     public $capacity ;

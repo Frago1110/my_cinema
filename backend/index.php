@@ -27,6 +27,24 @@ switch ($request) {
         $controller->create();
         exit;
 
+    case 'update_movie':
+        if ($method !== 'PUT') {
+            http_response_code(405);
+            echo json_encode(["error" => "Invalid HTTP method"]);
+            exit;
+        }
+        $controller->update();
+        exit;
+
+    case 'delete_movie':
+        if ($method !== 'DELETE') {
+            http_response_code(405);
+            echo json_encode(["error" => "Invalid HTTP method"]);
+            exit;
+        }
+        $controller->delete();
+        exit;
+
     default:
         http_response_code(404);
         echo json_encode(["error" => "Action not found"]);

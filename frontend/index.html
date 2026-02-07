@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Cinema - Administration</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🎬 My Cinema - Administration</h1>
+      <nav>
+        <button class="nav-btn active" data-section="movies">Films</button>
+        <button class="nav-btn" data-section="rooms">Salles</button>
+        <button class="nav-btn" data-section="screenings">Séances</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- SECTION FILMS -->
+      <section id="movies" class="content-section active">
+        <div class="section-header">
+          <h2>Gestion des Films</h2>
+          <button class="btn-primary" onclick="showAddMovieForm()">
+            + Ajouter un film
+          </button>
+        </div>
+
+        <!-- Formulaire ajout/modification film -->
+        <div id="movieForm" class="form-container" style="display: none">
+          <h3 id="movieFormTitle">Ajouter un film</h3>
+          <form id="movieFormElement">
+            <input type="hidden" id="movieId" />
+
+            <label>Titre *</label>
+            <input type="text" id="movieTitle" required />
+
+            <label>Description *</label>
+            <textarea id="movieDescription" required></textarea>
+
+            <label>Durée (minutes) *</label>
+            <input type="number" id="movieDuration" required />
+
+            <label>Année de sortie *</label>
+            <input type="number" id="movieYear" required />
+
+            <label>Genre *</label>
+            <input type="text" id="movieGenre" required />
+
+            <label>Réalisateur *</label>
+            <input type="text" id="movieDirector" required />
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Enregistrer</button>
+              <button
+                type="button"
+                class="btn-secondary"
+                onclick="cancelMovieForm()"
+              >
+                Annuler
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Liste des films -->
+        <div id="moviesList" class="items-list"></div>
+
+        <!-- Pagination -->
+        <div id="moviesPagination" class="pagination"></div>
+      </section>
+
+      <!-- SECTION SALLES -->
+      <section id="rooms" class="content-section">
+        <div class="section-header">
+          <h2>Gestion des Salles</h2>
+          <button class="btn-primary" onclick="showAddRoomForm()">
+            + Ajouter une salle
+          </button>
+        </div>
+
+        <!-- Formulaire ajout/modification salle -->
+        <div id="roomForm" class="form-container" style="display: none">
+          <h3 id="roomFormTitle">Ajouter une salle</h3>
+          <form id="roomFormElement">
+            <input type="hidden" id="roomId" />
+
+            <label>Nom/Numéro *</label>
+            <input type="text" id="roomName" required />
+
+            <label>Capacité *</label>
+            <input type="number" id="roomCapacity" required />
+
+            <label>Type *</label>
+            <select id="roomType" required>
+              <option value="Standard">Standard</option>
+              <option value="3D">3D</option>
+              <option value="IMAX">IMAX</option>
+              <option value="4DX">4DX</option>
+            </select>
+
+            <label>
+              <input type="checkbox" id="roomActive" checked />
+              Salle active
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Enregistrer</button>
+              <button
+                type="button"
+                class="btn-secondary"
+                onclick="cancelRoomForm()"
+              >
+                Annuler
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Liste des salles -->
+        <div id="roomsList" class="items-list"></div>
+      </section>
+
+      <!-- SECTION SÉANCES -->
+      <section id="screenings" class="content-section">
+        <div class="section-header">
+          <h2>Gestion des Séances</h2>
+          <button class="btn-primary" onclick="showAddScreeningForm()">
+            + Ajouter une séance
+          </button>
+        </div>
+
+        <!-- Formulaire ajout/modification séance -->
+        <div id="screeningForm" class="form-container" style="display: none">
+          <h3 id="screeningFormTitle">Ajouter une séance</h3>
+          <form id="screeningFormElement">
+            <input type="hidden" id="screeningId" />
+
+            <label>Film *</label>
+            <select id="screeningMovie" required>
+              <option value="">Sélectionner un film</option>
+            </select>
+
+            <label>Salle *</label>
+            <select id="screeningRoom" required>
+              <option value="">Sélectionner une salle</option>
+            </select>
+
+            <label>Date et heure *</label>
+            <input type="datetime-local" id="screeningTime" required />
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Enregistrer</button>
+              <button
+                type="button"
+                class="btn-secondary"
+                onclick="cancelScreeningForm()"
+              >
+                Annuler
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Liste des séances -->
+        <div id="screeningsList" class="items-list"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
